@@ -1,0 +1,21 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/quicklink}
+    username: ${SPRING_DATASOURCE_USERNAME:quicklink}
+    password: ${SPRING_DATASOURCE_PASSWORD:quicklink}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate.jdbc.time_zone: UTC
+
+management:
+  endpoints.web.exposure.include: health,info,metrics
+  endpoint.health.probes.enabled: true
+
+app:
+  publicBase: ${PUBLIC_BASE:http://localhost:8080}
